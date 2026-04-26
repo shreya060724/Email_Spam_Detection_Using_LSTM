@@ -11,3 +11,6 @@ pickle-mixin
 flask-moment
 gunicorn
 idna
+requests
+beautifulsoup4
+feedparser

@@ -1030,3 +1030,61 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--cyber-secondary);
 }
+/* OSINT Table Styles */
+.cyber-table {
+  color: var(--text-primary);
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.cyber-table thead th {
+  background: var(--gradient-cyber) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1rem !important;
+  font-family: var(--font-cyber);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cyber-table tbody tr {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.cyber-table tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-lg);
+  background: var(--secondary-bg);
+}
+
+.cyber-table td {
+  padding: 1.25rem 1rem;
+  border: none;
+}
+
+.cyber-table td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.cyber-table td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Tab Styles */
+.nav-pills .nav-link.btn-cyber-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  margin-bottom: 10px;
+}
+
+.nav-pills .nav-link.btn-cyber-outline.active {
+  background: var(--gradient-cyber) !important;
+  color: white !important;
+  border-color: transparent !important;
+}

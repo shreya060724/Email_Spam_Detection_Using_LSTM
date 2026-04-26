@@ -12,6 +12,7 @@ from services.url_intel import extract_urls, analyze_urls, compute_url_risk
 from services.header_auth import parse_auth_headers
 from services.homograph import detect_homograph
 from services.heuristics import phishing_phrase_score, display_name_domain_mismatch, apply_allowlist, comprehensive_content_analysis
+from services.osint_service import OSINTService
 import pickle
 
 
@@ -53,6 +54,8 @@ ensemble = EnsembleService(lstm_service=lstm_service, url_weight=0.15)
 # Multi-class label encoder for threat category
 with open('model/category_encoder.pkl', 'rb') as f:
     category_encoder = pickle.load(f)
+
+osint_service = OSINTService()
 
 @app.route('/')
 def home():
@@ -163,8 +166,9 @@ def predict():
     conn.commit()
     conn.close()
 
-    # ⏰ Add current UTC time for moment.js
-    current_time = datetime.utcnow()
+    # ⏰ Add current UTC time
+    from datetime import timezone
+    current_time = datetime.now(timezone.utc)
     # header_findings already computed above
 
     return render_template("index.html",
@@ -188,6 +192,50 @@ def history():
     rows = c.fetchall()
     conn.close()
     return render_template("history.html", predictions=rows)
+
+@app.route('/osint', methods=['POST'])
+def osint_analyze():
+    url = request.form.get('url', '').strip()
+    if not url:
+        return render_template('index.html', error="Please provide a valid URL")
+
+    # Fetch data using OSINT service
+    items = osint_service.discover_source(url)
+    
+    results = []
+    for item in items:
+        # Analyze each item using the same logic as /predict but simplified
+        msg_body = f"{item['title']}\n{item['content']}"
+        cleaned_text, content_features = enhanced_clean_text(msg_body)
+        
+        urls_in_msg = extract_urls(msg_body)
+        url_findings = analyze_urls(urls_in_msg)
+        url_risk = compute_url_risk(url_findings)
+        
+        comprehensive = comprehensive_content_analysis(msg_body)
+        content_features.update(comprehensive)
+        
+        blended = ensemble.blend(cleaned_text=cleaned_text,
+                                 url_risk_score=url_risk,
+                                 header_findings={'present': False},
+                                 phrase_score=comprehensive.get('phishing_phrases', 0.0),
+                                 display_mismatch=False,
+                                 content_features=content_features)
+        
+        spam_prob = blended['spam_prob']
+        prediction = "Malicious/Spam" if spam_prob > 0.4 else "Safe/Legit"
+        
+        results.append({
+            'title': item['title'],
+            'content': item['content'],
+            'link': item['link'],
+            'prediction': prediction,
+            'confidence': round(spam_prob * 100, 2),
+            'source': item['source']
+        })
+
+    from datetime import timezone
+    return render_template('index.html', osint_results=results, target_url=url, current_time=datetime.now(timezone.utc))
 
 if __name__ == '__main__':
     app.run(debug=True)

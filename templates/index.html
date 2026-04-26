@@ -16,6 +16,8 @@
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     {{ moment.include_moment() }}
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </head>
 <body class="bg-body">
@@ -28,8 +30,8 @@
                 <i class="fas fa-shield-alt"></i>
             </div>
             <div class="brand-text">
-                <span class="brand-main">CyberShield AI</span>
-                <span class="brand-sub">Email Threat Detection</span>
+                <span class="brand-main">CyberShield OSINT</span>
+                <span class="brand-sub">Threat Intelligence System</span>
             </div>
         </div>
         
@@ -57,7 +59,7 @@
                         <span class="cyber-text">Threat Detection</span>
                     </h1>
                     <p class="hero-subtitle">
-                        Powered by Deep Learning LSTM Neural Networks for Real-time Cyber Defense
+                        Powered by Deep Learning & OSINT Crawling for Real-time Cyber Intelligence
                     </p>
                     <div class="feature-badges">
                         <span class="feature-badge">
@@ -104,48 +106,97 @@
                     <i class="fas fa-search"></i>
                 </div>
                 <div class="header-text">
-                    <h3>Email Threat Analysis</h3>
-                    <p>Enter email content for AI-powered spam and threat detection</p>
+                    <h3>Cyber Intelligence Analysis</h3>
+                    <p>AI-powered threat detection for emails and OSINT sources</p>
                 </div>
             </div>
         </div>
 
         <div class="card-body-custom">
-            <form action="/predict" method="POST" class="analysis-form">
-                <div class="input-group-custom">
-                    <label class="form-label-custom">
-                        <i class="fas fa-envelope"></i>
-                        Email Content Analysis
-                    </label>
-                    <div class="textarea-container">
-                        <textarea name="message" class="form-control-custom" rows="6" required 
-                                placeholder="Paste your email content here for advanced threat detection and spam analysis..."></textarea>
-                        <div class="input-decoration"></div>
-                    </div>
+            <ul class="nav nav-pills mb-4" id="analysisTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active btn-cyber-outline" id="email-tab" data-bs-toggle="pill" data-bs-target="#email-analysis" type="button" role="tab">
+                        <i class="fas fa-envelope"></i> Email Analysis
+                    </button>
+                </li>
+                <li class="nav-item ms-2" role="presentation">
+                    <button class="nav-link btn-cyber-outline" id="osint-tab" data-bs-toggle="pill" data-bs-target="#osint-analysis" type="button" role="tab">
+                        <i class="fas fa-search-plus"></i> OSINT Scanner
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="analysisTabsContent">
+                <!-- Email Analysis Tab -->
+                <div class="tab-pane fade show active" id="email-analysis" role="tabpanel">
+                    <form action="/predict" method="POST" class="analysis-form">
+                        <div class="input-group-custom">
+                            <label class="form-label-custom">
+                                <i class="fas fa-envelope"></i>
+                                Email Content Analysis
+                            </label>
+                            <div class="textarea-container">
+                                <textarea name="message" class="form-control-custom" rows="6" required 
+                                        placeholder="Paste your email content here for advanced threat detection and spam analysis..."></textarea>
+                                <div class="input-decoration"></div>
+                            </div>
+                        </div>
+                        <div class="input-group-custom">
+                            <label class="form-label-custom">
+                                <i class="fas fa-heading"></i>
+                                Optional: Paste Raw Email Headers (for SPF/DKIM/DMARC checks)
+                            </label>
+                            <div class="textarea-container">
+                                <textarea name="headers" class="form-control-custom" rows="4" 
+                                        placeholder="Paste the full raw headers (Authentication-Results, Received-SPF, DKIM-Signature, From, etc.)"></textarea>
+                                <div class="input-decoration"></div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-analyze">
+                            <span class="btn-content">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Initiate Deep Analysis</span>
+                            </span>
+                            <span class="analyze-loader d-none">
+                                <i class="fas fa-cog fa-spin"></i>
+                                <span>Analyzing Threats...</span>
+                            </span>
+                        </button>
+                    </form>
                 </div>
-                <div class="input-group-custom">
-                    <label class="form-label-custom">
-                        <i class="fas fa-heading"></i>
-                        Optional: Paste Raw Email Headers (for SPF/DKIM/DMARC checks)
-                    </label>
-                    <div class="textarea-container">
-                        <textarea name="headers" class="form-control-custom" rows="4" 
-                                placeholder="Paste the full raw headers (Authentication-Results, Received-SPF, DKIM-Signature, From, etc.)"></textarea>
-                        <div class="input-decoration"></div>
-                    </div>
+
+                <!-- OSINT Analysis Tab -->
+                <div class="tab-pane fade" id="osint-analysis" role="tabpanel">
+                    <form action="/osint" method="POST" class="analysis-form">
+                        <div class="input-group-custom">
+                            <label class="form-label-custom">
+                                <i class="fas fa-globe"></i>
+                                OSINT Source URL (HackerNews, RSS Feed, or Website)
+                            </label>
+                            <div class="textarea-container">
+                                <input type="url" name="url" class="form-control-custom" required 
+                                        placeholder="https://news.ycombinator.com/ or https://example.com/feed.xml">
+                                <div class="input-decoration"></div>
+                            </div>
+                        </div>
+                        <p class="text-muted small mt-2">
+                            <i class="fas fa-info-circle"></i> This will crawl the target URL and analyze all extracted content for potential spam, scams, or malicious links.
+                        </p>
+                        
+                        <button type="submit" class="btn-analyze">
+                            <span class="btn-content">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Crawl & Analyze Intelligence</span>
+                            </span>
+                            <span class="analyze-loader d-none">
+                                <i class="fas fa-cog fa-spin"></i>
+                                <span>Crawling & Analyzing...</span>
+                            </span>
+                        </button>
+                    </form>
                 </div>
-                
-                <button type="submit" class="btn-analyze" id="submit-btn">
-                    <span id="btn-content">
-                        <i class="fas fa-shield-alt"></i>
-                        <span id="btn-text">Initiate Deep Analysis</span>
-                    </span>
-                    <span id="btn-loader" class="analyze-loader d-none">
-                        <i class="fas fa-cog fa-spin"></i>
-                        <span>Analyzing Threats...</span>
-                    </span>
-                </button>
-            </form>
+            </div>
         </div>
     </div>
 
@@ -160,7 +211,7 @@
                 </div>
                 <div class="report-timestamp">
                     <i class="fas fa-clock"></i>
-                    <span>Generated: {{ moment().format('MMM DD, YYYY - HH:mm:ss') }}</span>
+                    <span>Generated: {{ moment(current_time).format('MMM DD, YYYY - HH:mm:ss') }}</span>
                 </div>
             </div>
 
@@ -234,7 +285,7 @@
                             <h5><i class="fas fa-shield-alt"></i> Risk Assessment</h5>
                             <div class="risk-meter">
                                 <div class="risk-bar">
-                                    <div class="risk-fill" style="width: {{ spam }}%"></div>
+                                    <div class="risk-fill" data-dynamic-width="{{ spam or 0 }}%"></div>
                                 </div>
                                 <div class="risk-labels">
                                     <span class="risk-low">Low Risk</span>
@@ -332,6 +383,70 @@
         </div>
     </div>
     {% endif %}
+
+    {% if osint_results %}
+    <!-- OSINT Results Section -->
+    <div class="results-section mt-4">
+        <div class="threat-report-card">
+            <div class="report-header">
+                <div class="report-title">
+                    <i class="fas fa-poll-h"></i>
+                    <h3>OSINT Intelligence Report: {{ target_url }}</h3>
+                </div>
+                <div class="report-timestamp">
+                    <i class="fas fa-clock"></i>
+                    <span>Generated: {{ moment(current_time).format('MMM DD, YYYY - HH:mm:ss') }}</span>
+                </div>
+            </div>
+
+            <div class="osint-table-container mt-4 px-4 pb-4">
+                <div class="table-responsive">
+                    <table class="table cyber-table">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Source</th>
+                                <th>Title/Content Preview</th>
+                                <th>Prediction</th>
+                                <th>Risk Score</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for res in osint_results %}
+                            <tr class="align-middle">
+                                <td><span class="badge bg-secondary">{{ res.source }}</span></td>
+                                <td class="content-col" style="max-width: 400px;">
+                                    <div class="fw-bold text-truncate">{{ res.title }}</div>
+                                    <div class="small text-muted text-truncate">{{ res.content[:100] }}...</div>
+                                </td>
+                                <td>
+                                    <span class="badge {{ 'bg-danger' if 'Malicious' in res.prediction else 'bg-success' }}">
+                                        {{ res.prediction }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress flex-grow-1 me-2" style="height: 10px;">
+                                            <div class="progress-bar {{ 'bg-danger' if res.confidence > 50 else 'bg-success' }}" 
+                                                 role="progressbar" data-dynamic-width="{{ res.confidence or 0 }}%"></div>
+                                        </div>
+                                        <span class="small">{{ res.confidence }}%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="{{ res.link }}" target="_blank" class="btn btn-sm btn-cyber-outline">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
 </div>
 
 <!-- Footer -->
@@ -341,15 +456,15 @@
             <div class="footer-brand">
                 <div class="footer-logo">
                     <i class="fas fa-shield-alt"></i>
-                    <span>CyberShield AI</span>
+                    <span>CyberShield OSINT</span>
                 </div>
-                <p>Advanced Email Threat Detection System powered by Deep Learning</p>
+                <p>Advanced Threat Intelligence System powered by Deep Learning & OSINT</p>
             </div>
         </div>
         
         <div class="footer-bottom">
             <div class="copyright">
-                <p>&copy; 2025 CyberShield AI | Group 6 BE-CSE</p>
+                <p>&copy; 2026 CyberShield OSINT | Capstone Project</p>
             </div>
             <div class="footer-links">
                 <span>Built with Deep Learning & Cyber Defense Excellence</span>
@@ -379,68 +494,76 @@ function toggleDarkMode() {
     }
 }
 
-// Form submission animation
-document.querySelector(".analysis-form").addEventListener("submit", function () {
-    document.getElementById("btn-content").classList.add("d-none");
-    document.getElementById("btn-loader").classList.remove("d-none");
+// Form submission animation for all analysis forms
+document.querySelectorAll(".analysis-form").forEach(form => {
+    form.addEventListener("submit", function () {
+        const btnContent = this.querySelector(".btn-content");
+        const btnLoader = this.querySelector(".analyze-loader");
+        if (btnContent && btnLoader) {
+            btnContent.classList.add("d-none");
+            btnLoader.classList.remove("d-none");
+        }
+    });
 });
 
 // Chart rendering
-{% if prediction %}
-const ctx = document.getElementById('resultChart').getContext('2d');
-new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Spam Risk', 'Safe Content'],
-        datasets: [{
-            data: [{{ spam }}, {{ notspam }}],
-            backgroundColor: [
-                'rgba(220, 53, 69, 0.8)',
-                'rgba(25, 135, 84, 0.8)'
-            ],
-            borderColor: [
-                'rgba(220, 53, 69, 1)',
-                'rgba(25, 135, 84, 1)'
-            ],
-            borderWidth: 2,
-            hoverBackgroundColor: [
-                'rgba(220, 53, 69, 0.9)',
-                'rgba(25, 135, 84, 0.9)'
-            ]
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: { 
-                position: 'bottom',
-                labels: {
-                    padding: 20,
-                    font: {
-                        size: 12,
-                        family: 'Inter'
-                    }
-                }
+if ("{{ 'true' if prediction else 'false' }}" === "true") {
+    const ctx = document.getElementById('resultChart').getContext('2d');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Spam Risk', 'Safe Content'],
+                datasets: [{
+                    data: [parseFloat("{{ spam or 0 }}"), parseFloat("{{ notspam or 0 }}")],
+                    backgroundColor: [
+                        'rgba(220, 53, 69, 0.8)',
+                        'rgba(25, 135, 84, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(220, 53, 69, 1)',
+                        'rgba(25, 135, 84, 1)'
+                    ],
+                    borderWidth: 2,
+                    hoverBackgroundColor: [
+                        'rgba(220, 53, 69, 0.9)',
+                        'rgba(25, 135, 84, 0.9)'
+                    ]
+                }]
             },
-            title: { 
-                display: true, 
-                text: 'Threat Analysis Results',
-                font: {
-                    size: 14,
-                    family: 'Inter',
-                    weight: '600'
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            font: {
+                                size: 12,
+                                family: 'Inter'
+                            }
+                        }
+                    },
+                    title: { 
+                        display: true, 
+                        text: 'Threat Analysis Results',
+                        font: {
+                            size: 14,
+                            family: 'Inter',
+                            weight: '600'
+                        },
+                        padding: 20
+                    }
                 },
-                padding: 20
+                animation: {
+                    animateRotate: true,
+                    duration: 2000
+                }
             }
-        },
-        animation: {
-            animateRotate: true,
-            duration: 2000
-        }
+        });
     }
-});
-{% endif %}
+}
 
 // Animate elements on scroll
 const observerOptions = {
@@ -467,14 +590,36 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
+    // Apply dynamic widths to avoid IDE linter warnings
+    document.querySelectorAll('[data-dynamic-width]').forEach(el => {
+        el.style.width = el.getAttribute('data-dynamic-width');
+    });
+
     // If we have a detected malicious URL, append it to the Anti‑Phishing link as context
     const apwg = document.querySelector('.report-link[href*="antiphishing"]');
-    const firstUrl = {{ first_malicious_url|tojson|safe if first_malicious_url else 'null' }};
+    const firstUrl = JSON.parse('{{ (first_malicious_url|tojson|safe) if first_malicious_url else "null" }}');
     if (apwg && firstUrl) {
         const u = new URL(apwg.href);
         // Not all endpoints accept URL params, but keep it for potential handlers
         u.searchParams.set('source_url', firstUrl);
         apwg.href = u.toString();
+    }
+    // Switch to OSINT tab if results are present
+    if ("{{ 'true' if osint_results else 'false' }}" === "true") {
+        const osintTabElem = document.getElementById('osint-tab');
+        if (osintTabElem) {
+            const osintTab = new bootstrap.Tab(osintTabElem);
+            osintTab.show();
+        }
+    }
+
+    // If prediction (email analysis) is present, ensure email tab is active (default)
+    if ("{{ 'true' if prediction else 'false' }}" === "true") {
+        const emailTabElem = document.getElementById('email-tab');
+        if (emailTabElem) {
+            const emailTab = new bootstrap.Tab(emailTabElem);
+            emailTab.show();
+        }
     }
 });
 </script>
